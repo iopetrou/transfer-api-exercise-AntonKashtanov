@@ -20,7 +20,18 @@ import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 
-
+@RestController
+@RequiredArgsConstructor
 public class TransferApiApplication {
+
+    private final TransferService transferService;
+
+    @PostMapping(path = "/api/v1/transactions/transfer")
+    public TransferResponse transfer(
+            @RequestHeader("X-Idempotency-Key") String idempotencyKey,
+            TransferRequest transferRequest
+    ) {
+        return transferService.transfer(idempotencyKey, transferRequest);
+    }
 
 }
